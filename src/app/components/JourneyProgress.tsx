@@ -8,9 +8,9 @@ interface JourneyStep {
 }
 
 const journeySteps: JourneyStep[] = [
-  { path: "/extension/login", label: "1. Extension Login", description: "Agent onboarding" },
-  { path: "/extension/identity", label: "2. Identity Verification", description: "Confirm details" },
-  { path: "/extension/tracking", label: "3. Active Tracking", description: "Extension working" },
+  { path: "/extension/login", label: "1. Extension Login", description: "Open TikTok extension" },
+  { path: "/extension/identity", label: "2. Identity Verification", description: "Confirm operator profile" },
+  { path: "/extension/tracking", label: "3. Active Tracking", description: "Monitor TikTok web activity" },
   { path: "/agent", label: "4. Agent Dashboard", description: "Personal productivity" },
   { path: "/supervisor", label: "5. Supervisor View", description: "Team management" },
   { path: "/admin", label: "6. Admin Console", description: "System configuration" },

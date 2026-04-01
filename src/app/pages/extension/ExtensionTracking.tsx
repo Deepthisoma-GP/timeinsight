@@ -1,7 +1,15 @@
 import { useState, useEffect } from "react";
-import { Clock, CheckCircle, TrendingUp, ExternalLink } from "lucide-react";
+import {
+  Activity,
+  CheckCircle,
+  Clock3,
+  ExternalLink,
+  ShieldCheck,
+  TrendingUp,
+} from "lucide-react";
 import { Link } from "react-router";
-import { JourneyProgress } from "../../components/JourneyProgress";
+import { ExtensionBrowserShell } from "./ExtensionBrowserShell";
+import { employeeData } from "./extensionData";
 
 export function ExtensionTracking() {
   const [sessionTime, setSessionTime] = useState(0);
@@ -24,79 +32,81 @@ export function ExtensionTracking() {
   };
 
   return (
-    <>
-      <JourneyProgress />
-      <div className="min-h-screen bg-[#FFFDFF] flex items-center justify-center p-4">
-        <div className="w-full max-w-md">
-          <div className="bg-card rounded-2xl shadow-lg p-8 border border-[#494949]/10">
-            <div className="text-center mb-8">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-[#FD4E59] rounded-full mb-4 relative">
-                <Clock size={32} className="text-white" />
-                <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white animate-pulse"></div>
-              </div>
-              <h1 className="text-2xl font-bold text-[#161916] mb-2">TimeInsight</h1>
-              <div className="inline-flex items-center gap-2 bg-green-50 text-green-700 px-4 py-2 rounded-full">
-                <CheckCircle size={16} />
-                <span className="text-sm">Tracking Active</span>
-              </div>
+    <ExtensionBrowserShell
+      currentStep="tracking"
+      title="Live Tracking"
+      description="The toolbar extension is now capturing activity from the active TikTok web session in real time."
+    >
+      <div className="space-y-5">
+        <div className="flex items-center justify-between rounded-3xl border border-[#22c55e]/20 bg-[#22c55e]/10 px-4 py-4">
+          <div className="flex items-center gap-3">
+            <div className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-[#161916] text-white">
+              <Activity size={20} />
+              <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full bg-[#22c55e]" />
             </div>
-
-            <div className="space-y-6">
-              {/* Session Timer */}
-              <div className="bg-gradient-to-br from-[#FD4E59] to-[#FFAB28] rounded-xl p-6 text-white text-center">
-                <p className="text-sm opacity-90 mb-2">Session Time</p>
-                <p className="text-4xl font-bold font-mono">{formatTime(sessionTime)}</p>
-              </div>
-
-              {/* Productivity Summary */}
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-[#FFF0DC] rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-2">
-                    <TrendingUp size={16} className="text-[#FD4E59]" />
-                    <p className="text-xs text-[#6D7069]">Productive Time</p>
-                  </div>
-                  <p className="text-2xl font-bold text-[#161916]">4h 23m</p>
-                </div>
-
-                <div className="bg-[#FFF0DC] rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Clock size={16} className="text-[#FFAB28]" />
-                    <p className="text-xs text-[#6D7069]">Break Time</p>
-                  </div>
-                  <p className="text-2xl font-bold text-[#161916]">42m</p>
-                </div>
-              </div>
-
-              {/* Productivity Score */}
-              <div className="bg-[#FDF8F4] rounded-lg p-4 border border-[#494949]/10">
-                <div className="flex items-center justify-between mb-3">
-                  <p className="text-sm text-[#6D7069]">Today's Productivity Score</p>
-                  <p className="text-2xl font-bold text-[#FD4E59]">87%</p>
-                </div>
-                <div className="w-full bg-[#FFF0DC] rounded-full h-3 overflow-hidden">
-                  <div className="bg-gradient-to-r from-[#FD4E59] to-[#FFAB28] h-full rounded-full" style={{ width: "87%" }}></div>
-                </div>
-              </div>
-
-              {/* Open Dashboard Link */}
-              <Link
-                to="/agent"
-                className="flex items-center justify-center gap-2 w-full bg-[#161916] text-white py-3 rounded-lg hover:bg-[#494949] transition-colors"
-              >
-                <span>Open Full Dashboard</span>
-                <ExternalLink size={16} />
-              </Link>
-            </div>
-
-            <div className="mt-6 pt-6 border-t border-[#494949]/10">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[#6D7069]">Employee: Michael Rodriguez</span>
-                <span className="text-[#6D7069]">EMP-2847</span>
-              </div>
+            <div>
+              <p className="text-sm font-semibold text-[#161916]">Tracking active</p>
+              <p className="text-sm text-[#6D7069]">
+                Session linked to {employeeData.employeeId}
+              </p>
             </div>
           </div>
+          <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#22c55e]">
+            <CheckCircle size={14} />
+            Live
+          </div>
         </div>
+
+        <div className="rounded-3xl bg-gradient-to-br from-[#FD4E59] to-[#FF9E2C] p-5 text-center text-white">
+          <p className="text-xs uppercase tracking-[0.22em] text-white/80">Session time</p>
+          <p className="mt-3 font-mono text-4xl font-semibold">{formatTime(sessionTime)}</p>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl border border-[#161916]/10 bg-white p-4">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#161916]">
+              <TrendingUp size={16} className="text-[#FD4E59]" />
+              Productive time
+            </div>
+            <p className="mt-2 text-2xl font-semibold text-[#161916]">4h 23m</p>
+          </div>
+
+          <div className="rounded-2xl border border-[#161916]/10 bg-white p-4">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#161916]">
+              <Clock3 size={16} className="text-[#FF9E2C]" />
+              Break time
+            </div>
+            <p className="mt-2 text-2xl font-semibold text-[#161916]">42m</p>
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-[#161916]/10 bg-white p-4">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-semibold text-[#161916]">Productivity score</p>
+            </div>
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF2E4] px-3 py-1.5 text-sm font-semibold text-[#FD4E59]">
+              <ShieldCheck size={14} />
+              87%
+            </div>
+          </div>
+
+          <div className="mt-4 h-3 overflow-hidden rounded-full bg-[#F5E8D8]">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#FD4E59] to-[#FF9E2C]"
+              style={{ width: "87%" }}
+            />
+          </div>
+        </div>
+
+        <Link
+          to="/personas"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#161916] px-4 py-3 text-white transition hover:bg-[#2A3044]"
+        >
+          <span>Open dashboard</span>
+          <ExternalLink size={16} />
+        </Link>
       </div>
-    </>
+    </ExtensionBrowserShell>
   );
 }

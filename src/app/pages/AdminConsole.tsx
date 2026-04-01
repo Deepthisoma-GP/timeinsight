@@ -1,6 +1,6 @@
 import { KPICard } from "../components/KPICard";
 import { ChartCard } from "../components/ChartCard";
-import { Users, Activity, TrendingUp, Upload, Plus, Edit, Trash2, RotateCcw, CheckCircle } from "lucide-react";
+import { Users, Activity, TrendingUp, Upload, Plus, Edit, Trash2 } from "lucide-react";
 import { Link } from "react-router";
 
 const employeeData = [
@@ -19,38 +19,6 @@ const employeeData = [
 export function AdminConsole() {
   return (
     <div className="p-8 space-y-6">
-      {/* Journey Completion Banner */}
-      <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-2xl p-6 shadow-lg">
-        <div className="flex items-center justify-between">
-          <div className="flex items-start gap-4">
-            <div className="bg-white/20 rounded-full p-3">
-              <CheckCircle size={32} />
-            </div>
-            <div>
-              <h2 className="text-2xl font-bold mb-2">🎉 Journey Complete!</h2>
-              <p className="text-white/90 mb-4">
-                You've successfully explored all key components of the TimeInsight platform: from agent onboarding through to administrative configuration.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  to="/extension/login"
-                  className="flex items-center gap-2 px-4 py-2 bg-white text-green-600 rounded-lg hover:bg-white/90 transition-colors font-semibold"
-                >
-                  <RotateCcw size={18} />
-                  <span>Restart Journey</span>
-                </Link>
-                <Link
-                  to="/dashboard"
-                  className="flex items-center gap-2 px-4 py-2 bg-white/20 text-white rounded-lg hover:bg-white/30 transition-colors border border-white/30"
-                >
-                  <span>Explore All Screens</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-[#161916]">Admin Console</h1>

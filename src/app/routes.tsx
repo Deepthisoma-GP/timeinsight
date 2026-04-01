@@ -10,6 +10,8 @@ import { AdminConsole } from "./pages/AdminConsole";
 import { URLRules } from "./pages/URLRules";
 import { MeetingValidation } from "./pages/MeetingValidation";
 import { InsightsChatbot } from "./pages/InsightsChatbot";
+import { LiveProductivityTracking } from "./pages/LiveProductivityTracking";
+import { PersonaSelect } from "./pages/PersonaSelect";
 import { ExtensionLogin } from "./pages/extension/ExtensionLogin";
 import { ExtensionIdentity } from "./pages/extension/ExtensionIdentity";
 import { ExtensionTracking } from "./pages/extension/ExtensionTracking";
@@ -25,6 +27,10 @@ export const router = createBrowserRouter([
     ],
   },
   {
+    path: "/personas",
+    Component: PersonaSelect,
+  },
+  {
     path: "/",
     Component: DashboardLayout,
     children: [
@@ -32,6 +38,7 @@ export const router = createBrowserRouter([
       { path: "dashboard", Component: Dashboard },
       { path: "agent", Component: AgentDashboard },
       { path: "supervisor", Component: SupervisorDashboard },
+      { path: "live-productivity", Component: LiveProductivityTracking },
       { path: "agent/:id", Component: AgentDrilldown },
       { path: "workforce", Component: WorkforceDashboard },
       { path: "insights", Component: InsightsChatbot },
