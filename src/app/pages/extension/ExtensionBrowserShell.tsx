@@ -19,6 +19,7 @@ interface ExtensionBrowserShellProps {
   title: string;
   description: string;
   children: ReactNode;
+  browserOverlay?: ReactNode;
   defaultOpen?: boolean;
   compactPopup?: boolean;
 }
@@ -73,6 +74,7 @@ export function ExtensionBrowserShell({
   title,
   description,
   children,
+  browserOverlay,
   defaultOpen = true,
   compactPopup = false,
 }: ExtensionBrowserShellProps) {
@@ -141,6 +143,8 @@ export function ExtensionBrowserShell({
             </div>
 
             <div className="relative">
+              {browserOverlay}
+
               {!isOpen && currentStep === "login" && (
                 <div className="absolute right-4 top-4 z-30 max-w-[16rem] rounded-2xl border border-[#161916]/10 bg-white px-4 py-3 text-sm text-[#161916] shadow-[0_18px_44px_rgba(14,22,39,0.18)] sm:right-6 sm:top-6">
                   Click the TimeInsight extension button to open the employee login flow.
@@ -148,9 +152,9 @@ export function ExtensionBrowserShell({
               )}
 
               {isOpen && (
-                <div className="absolute right-4 top-4 z-40 w-[22rem] max-w-[calc(100%-2rem)] sm:right-6 sm:top-6">
+                <div className="absolute right-4 top-4 bottom-4 z-40 w-[22rem] max-w-[calc(100%-2rem)] sm:right-6 sm:top-6 sm:bottom-6">
                   <div className="absolute right-10 top-0 h-4 w-4 -translate-y-1/2 rotate-45 border-l border-t border-[#E9DCCB] bg-[#FFF8F0]" />
-                  <div className="overflow-hidden rounded-[28px] border border-[#E9DCCB] bg-[#FFF8F0] shadow-[0_28px_90px_rgba(9,16,33,0.28)]">
+                  <div className="flex h-full flex-col overflow-hidden rounded-[28px] border border-[#E9DCCB] bg-[#FFF8F0] shadow-[0_28px_90px_rgba(9,16,33,0.28)]">
                     {!compactPopup && (
                       <div className="border-b border-[#E9DCCB] bg-white/90 px-5 py-5 backdrop-blur-sm">
                         <div className="flex items-start justify-between gap-3">
@@ -184,7 +188,7 @@ export function ExtensionBrowserShell({
                       </div>
                     )}
 
-                    <div className="p-5">{children}</div>
+                    <div className="min-h-0 overflow-y-auto p-5">{children}</div>
                   </div>
                 </div>
               )}

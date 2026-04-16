@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { ArrowRight, Briefcase, ShieldCheck, User, UserCheck } from "lucide-react";
 import { ExtensionBrowserShell } from "./ExtensionBrowserShell";
-import { awayReasons, employeeData } from "./extensionData";
+import { employeeData } from "./extensionData";
+import { AwayReasonModal } from "./AwayReasonModal";
 
 export function ExtensionIdentity() {
   const navigate = useNavigate();
@@ -94,36 +95,13 @@ export function ExtensionIdentity() {
         </div>
       </ExtensionBrowserShell>
 
-      {/* Away From Browser Modal */}
-      {showAwayModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full">
-            <h2 className="text-xl font-bold text-[#161916] mb-4">Away From Browser</h2>
-            <p className="text-[#6D7069] mb-6">
-              You were away from the browser. Please select a reason:
-            </p>
-
-            <div className="grid grid-cols-2 gap-3 mb-6">
-              {awayReasons.map((reason) => (
-                <button
-                  key={reason}
-                  onClick={() => setShowAwayModal(false)}
-                  className="px-4 py-3 bg-[#FDF8F4] text-[#161916] rounded-lg border border-[#494949]/20 hover:bg-[#FD4E59] hover:text-white transition-colors"
-                >
-                  {reason}
-                </button>
-              ))}
-            </div>
-
-            <button
-              onClick={() => setShowAwayModal(false)}
-              className="w-full bg-[#FD4E59] text-white py-3 rounded-lg hover:bg-[#FD4E59]/90 transition-colors"
-            >
-              Submit
-            </button>
-          </div>
-        </div>
-      )}
+      <AwayReasonModal
+        open={showAwayModal}
+        title="Away From Browser"
+        description="You were away from the browser. Please select a reason so the extension can categorize the time correctly."
+        onClose={() => setShowAwayModal(false)}
+        onSubmit={() => setShowAwayModal(false)}
+      />
     </>
   );
 }
