@@ -14,6 +14,7 @@ import { LiveProductivityTracking } from "./pages/LiveProductivityTracking";
 import { PersonaSelect } from "./pages/PersonaSelect";
 import { ExtensionLogin } from "./pages/extension/ExtensionLogin";
 import { ExtensionIdentity } from "./pages/extension/ExtensionIdentity";
+import { ExtensionMeetingSchedule } from "./pages/extension/ExtensionMeetingSchedule";
 import { ExtensionTracking } from "./pages/extension/ExtensionTracking";
 import { Navigate } from "react-router";
 
@@ -23,6 +24,7 @@ export const router = createBrowserRouter([
     children: [
       { path: "login", Component: ExtensionLogin },
       { path: "identity", Component: ExtensionIdentity },
+      { path: "meetings", Component: ExtensionMeetingSchedule },
       { path: "tracking", Component: ExtensionTracking },
     ],
   },

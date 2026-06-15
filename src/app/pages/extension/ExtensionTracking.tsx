@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Activity,
   ArrowRight,
+  CalendarClock,
   CheckCircle,
   Clock3,
   ExternalLink,
@@ -10,7 +11,16 @@ import {
 } from "lucide-react";
 import { Link } from "react-router";
 import { ExtensionBrowserShell } from "./ExtensionBrowserShell";
-import { awayReasons, employeeData } from "./extensionData";
+import {
+  awayReasons,
+  employeeData,
+  formatDurationMinutes,
+  formatHourLabel,
+  formatMeetingRange,
+  getMeetingHours,
+  getMeetingSchedule,
+  isMinuteInMeeting,
+} from "./extensionData";
 import { AwayReasonModal } from "./AwayReasonModal";
 
 type TrackingMode = "active" | "declared-away" | "undeclared-away";
@@ -25,7 +35,9 @@ interface SessionUpdate {
 const initialTrackedSeconds = 4 * 3600 + 23 * 60;
 const initialAwaySeconds = 42 * 60;
 const defaultAwayReason = awayReasons[0] ?? "Break";
+const meetingAwayReason = awayReasons.includes("Meeting") ? "Meeting" : defaultAwayReason;
 const awayPromptDelaySeconds = 2 * 60;
+const hourOptions = Array.from({ length: 24 }, (_, hour) => hour);
 
 const formatClock = (seconds: number) => {
   const hours = Math.floor(seconds / 3600);
@@ -63,6 +75,7 @@ const createUpdate = (title: string, detail: string): SessionUpdate => ({
 });
 
 export function ExtensionTracking() {
+  const [meetingSchedule] = useState(() => getMeetingSchedule());
   const [trackingMode, setTrackingMode] = useState<TrackingMode>("active");
   const [trackedSeconds, setTrackedSeconds] = useState(initialTrackedSeconds);
   const [categorizedAwaySeconds, setCategorizedAwaySeconds] = useState(initialAwaySeconds);
@@ -102,6 +115,36 @@ export function ExtensionTracking() {
   const addUpdate = useCallback((title: string, detail: string) => {
     setUpdates((previous) => [createUpdate(title, detail), ...previous].slice(0, 4));
   }, []);
+
+  const meetingHours = getMeetingHours(meetingSchedule.meetings);
+  const currentMeetingMinute = (() => {
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        hour: "numeric",
+        minute: "numeric",
+        hour12: false,
+        hourCycle: "h23",
+        timeZone: meetingSchedule.timezone,
+      }).formatToParts(new Date());
+      const hour = Number(parts.find((part) => part.type === "hour")?.value ?? 0);
+      const minute = Number(parts.find((part) => part.type === "minute")?.value ?? 0);
+
+      return (hour % 24) * 60 + minute;
+    } catch {
+      const now = new Date();
+
+      return now.getHours() * 60 + now.getMinutes();
+    }
+  })();
+  const currentMeetingHour = Math.floor(currentMeetingMinute / 60);
+  const activeDeclaredMeeting = meetingSchedule.meetings.find((meeting) =>
+    isMinuteInMeeting(meeting, currentMeetingMinute)
+  );
+  const undeclaredAwayMeetingDetail = activeDeclaredMeeting
+    ? `This overlaps the declared ${activeDeclaredMeeting.title} block (${formatMeetingRange(
+        activeDeclaredMeeting
+      )} ${meetingSchedule.timezone}).`
+    : "No declared meeting block is active, so the model flags this as a potential meeting hour until the user confirms the reason.";
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -154,16 +197,16 @@ export function ExtensionTracking() {
       setTrackingMode("undeclared-away");
       setCurrentAwayReason(null);
       setCurrentAwaySeconds(awayDurationSeconds);
-      setSelectedReturnReason(defaultAwayReason);
+      setSelectedReturnReason(meetingAwayReason);
 
       addUpdate(
-        "Status update required",
+        "Potential meeting hour",
         `TimeInsight detected ${formatDuration(
           awayDurationSeconds
-        )} away from the browser without an aux. Update the status before resuming tracking.`
+        )} away from the browser without an aux. ${undeclaredAwayMeetingDetail}`
       );
     },
-    [addUpdate]
+    [addUpdate, undeclaredAwayMeetingDetail]
   );
 
   useEffect(() => {
@@ -222,18 +265,18 @@ export function ExtensionTracking() {
     }
 
     if (trackingMode === "undeclared-away") {
-      setSelectedReturnReason(defaultAwayReason);
+      setSelectedReturnReason(meetingAwayReason);
       setBrowserPrompt("capture-missed-reason");
 
       addUpdate(
-        "Status picker reopened",
-        "The browser pop-up is asking for an aux so the away timer can be categorized correctly."
+        "Potential meeting review reopened",
+        "The browser pop-up is asking for confirmation because undeclared away time is treated as a potential meeting hour."
       );
     }
   };
 
   const resumeTracking = () => {
-    const reason = currentAwayReason ?? defaultAwayReason;
+    const reason = currentAwayReason ?? meetingAwayReason;
     const awayDuration = currentAwaySeconds;
 
     hiddenAtRef.current = null;
@@ -271,10 +314,10 @@ export function ExtensionTracking() {
           iconClassName: "bg-[#FF9E2C] text-white",
         }
       : {
-          title: "Status update needed",
+          title: "Potential meeting hour",
           detail:
-            "Time away was detected without an aux. Update the status first, then confirm the user is back in browser.",
-          badgeLabel: "Action needed",
+            "Time away was detected without a prior status update. The model treats it as a potential meeting hour until the user confirms the category.",
+          badgeLabel: "Review",
           badgeClassName: "bg-white text-[#FD4E59]",
           containerClassName: "border border-[#FD4E59]/20 bg-[#FFF0F1]",
           iconClassName: "bg-[#FD4E59] text-white",
@@ -325,10 +368,12 @@ export function ExtensionTracking() {
             </>
           ) : (
             <>
-              <h2 className="mt-4 text-xl font-semibold text-[#161916]">Update status</h2>
+              <h2 className="mt-4 text-xl font-semibold text-[#161916]">
+                Potential meeting hour
+              </h2>
               <p className="mt-2 text-sm leading-6 text-[#6D7069]">
-                The user was away from the browser for more than 2 minutes without an aux. Select
-                a reason to categorize the timer correctly.
+                The user was away from the browser for more than 2 minutes without an aux. Confirm
+                whether this was a meeting or choose the correct category.
               </p>
 
               <div className="mt-5 grid grid-cols-2 gap-3">
@@ -441,7 +486,7 @@ export function ExtensionTracking() {
                 ? "Tracking runs live until the user declares time away or the extension detects more than 2 minutes away without a status update."
                 : trackingMode === "declared-away"
                 ? `${currentAwayReason} is selected and highlighted above. Confirm I'm back in browser when the user returns.`
-                : "Select an aux to categorize the timer, then use I'm back in browser to restart live tracking."}
+                : "This undeclared away time is marked as a potential meeting hour until the user confirms a category."}
             </p>
           </div>
 
@@ -488,11 +533,61 @@ export function ExtensionTracking() {
                   <ArrowRight size={16} />
                 </button>
                 <p className="mt-3 text-sm leading-6 text-[#6D7069]">
-                  TimeInsight opened a pop-up after 2 minutes away without a status update. Pick an
-                  aux, then confirm I&apos;m back in browser.
+                  TimeInsight opened a pop-up after 2 minutes away without a status update and
+                  flagged the window as a potential meeting hour.
                 </p>
               </>
             )}
+          </div>
+
+          <div className="rounded-2xl border border-[#161916]/10 bg-white p-4">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-sm font-semibold text-[#161916]">
+                <CalendarClock size={16} className="text-[#FD4E59]" />
+                Declared meeting plan
+              </div>
+              <div className="rounded-full bg-[#FFF2E4] px-3 py-1.5 text-xs font-semibold text-[#FD4E59]">
+                {meetingSchedule.timezone}
+              </div>
+            </div>
+
+            <div className="mt-4 grid grid-cols-6 gap-1.5">
+              {hourOptions.map((hour) => {
+                const isMeetingHour = meetingHours.has(hour);
+                const isCurrentHour = hour === currentMeetingHour;
+
+                return (
+                  <div
+                    key={hour}
+                    className={`rounded-lg px-1.5 py-2 text-center text-[10px] font-semibold ${
+                      isMeetingHour
+                        ? "bg-[#FD4E59] text-white"
+                        : "bg-[#F7F9FC] text-[#7A8498]"
+                    } ${isCurrentHour ? "ring-2 ring-[#161916]" : ""}`}
+                  >
+                    {formatHourLabel(hour)}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-4 space-y-2">
+              {meetingSchedule.meetings.length > 0 ? (
+                meetingSchedule.meetings.map((meeting) => (
+                  <div key={meeting.id} className="rounded-2xl bg-[#F7F9FC] p-3">
+                    <p className="text-sm font-semibold text-[#161916]">{meeting.title}</p>
+                    <p className="mt-1 text-xs text-[#6D7069]">
+                      {formatMeetingRange(meeting)} ({formatDurationMinutes(meeting.durationMinutes)})
+                    </p>
+                  </div>
+                ))
+              ) : (
+                <p className="rounded-2xl bg-[#F7F9FC] p-3 text-sm leading-6 text-[#6D7069]">
+                  No meetings were declared for today. Unscheduled browser-away time will still be
+                  reviewed as a potential meeting hour.
+                </p>
+              )}
+            </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">

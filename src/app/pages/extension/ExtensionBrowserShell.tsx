@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { NavigationDropdown } from "../../components/NavigationDropdown";
 
-type ExtensionStepId = "login" | "identity" | "tracking";
+type ExtensionStepId = "login" | "identity" | "schedule" | "tracking";
 
 interface ExtensionBrowserShellProps {
   currentStep: ExtensionStepId;
@@ -34,6 +34,11 @@ const toolbarState = {
     label: "Verification open",
     detail: "Confirm operator",
     accent: "bg-[#EAFBF7] text-[#0F9E82]",
+  },
+  schedule: {
+    label: "Meetings open",
+    detail: "Declare schedule",
+    accent: "bg-[#FFF2E4] text-[#FD4E59]",
   },
   tracking: {
     label: "Tracking live",

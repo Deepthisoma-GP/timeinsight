@@ -10,7 +10,7 @@ export function ExtensionIdentity() {
   const [showAwayModal, setShowAwayModal] = useState(false);
 
   const handleConfirm = () => {
-    navigate("/extension/tracking");
+    navigate("/extension/meetings");
   };
 
   return (
@@ -75,7 +75,7 @@ export function ExtensionIdentity() {
               onClick={handleConfirm}
               className="flex items-center justify-center gap-2 rounded-2xl bg-[#FD4E59] px-4 py-3 text-white transition hover:bg-[#E54551]"
             >
-              <span>Confirm and start tracking</span>
+              <span>Confirm and declare meetings</span>
               <ArrowRight size={16} />
             </button>
             <button
