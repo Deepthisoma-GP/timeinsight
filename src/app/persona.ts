@@ -68,7 +68,7 @@ export const personaConfigs: Record<PersonaKey, PersonaConfig> = {
     landingPath: "/agent",
     icon: Activity,
     navItems: [PRODUCTIVITY_NAV],
-    allowedPrefixes: ["/agent"],
+    allowedPrefixes: ["/agent", "/notifications", "/profile"],
   },
   supervisor: {
     key: "supervisor",
@@ -78,7 +78,7 @@ export const personaConfigs: Record<PersonaKey, PersonaConfig> = {
     landingPath: "/workforce",
     icon: Users,
     navItems: [WORKFORCE_NAV, LIVE_TRACKING_NAV, INSIGHTS_NAV],
-    allowedPrefixes: ["/workforce", "/live-productivity", "/insights"],
+    allowedPrefixes: ["/workforce", "/live-productivity", "/insights", "/notifications", "/profile"],
   },
   admin: {
     key: "admin",
@@ -88,7 +88,7 @@ export const personaConfigs: Record<PersonaKey, PersonaConfig> = {
     landingPath: "/workforce",
     icon: ShieldCheck,
     navItems: [WORKFORCE_NAV, LIVE_TRACKING_NAV, INSIGHTS_NAV, ADMIN_NAV],
-    allowedPrefixes: ["/workforce", "/live-productivity", "/insights", "/admin"],
+    allowedPrefixes: ["/workforce", "/live-productivity", "/insights", "/admin", "/notifications", "/profile"],
   },
 };
 

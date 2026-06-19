@@ -37,6 +37,12 @@ export function AdminConsole() {
           >
             Meeting Validation
           </Link>
+          <Link
+            to="/admin/audit-logs"
+            className="px-4 py-2 bg-[#FDF8F4] text-[#161916] border border-[#494949]/20 rounded-lg hover:bg-[#FFF0DC] transition-colors"
+          >
+            Audit Logs
+          </Link>
         </div>
       </div>
 

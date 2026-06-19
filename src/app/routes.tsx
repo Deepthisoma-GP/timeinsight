@@ -7,6 +7,9 @@ import { AgentDrilldown } from "./pages/AgentDrilldown";
 import { WorkforceDashboard } from "./pages/WorkforceDashboard";
 import { ProductivityPrediction } from "./pages/ProductivityPrediction";
 import { AdminConsole } from "./pages/AdminConsole";
+import { AuditLogs } from "./pages/AuditLogs";
+import { Notifications } from "./pages/Notifications";
+import { ProfileDetails } from "./pages/ProfileDetails";
 import { URLRules } from "./pages/URLRules";
 import { MeetingValidation } from "./pages/MeetingValidation";
 import { InsightsChatbot } from "./pages/InsightsChatbot";
@@ -37,6 +40,8 @@ export const router = createBrowserRouter([
     Component: DashboardLayout,
     children: [
       { index: true, element: <Navigate to="/extension/login" replace /> },
+      { path: "notifications", Component: Notifications },
+      { path: "profile", Component: ProfileDetails },
       { path: "dashboard", Component: Dashboard },
       { path: "agent", Component: AgentDashboard },
       { path: "supervisor", Component: SupervisorDashboard },
@@ -48,6 +53,7 @@ export const router = createBrowserRouter([
       { path: "admin", Component: AdminConsole },
       { path: "admin/urls", Component: URLRules },
       { path: "admin/meetings", Component: MeetingValidation },
+      { path: "admin/audit-logs", Component: AuditLogs },
     ],
   },
 ]);

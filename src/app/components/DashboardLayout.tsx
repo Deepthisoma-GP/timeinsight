@@ -5,6 +5,8 @@ import {
   isPathAllowedForPersona,
 } from "../persona";
 import { NavigationDropdown } from "./NavigationDropdown";
+import { NotificationBell } from "./NotificationBell";
+import { UserProfileDropdown } from "./UserProfileDropdown";
 
 export function DashboardLayout() {
   const location = useLocation();
@@ -27,14 +29,6 @@ export function DashboardLayout() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="fixed right-4 top-4 z-50">
-        <NavigationDropdown
-          label="Navigate"
-          align="end"
-          triggerClassName="rounded-xl border border-[#494949]/15 bg-white/88 px-4 py-3 text-sm text-[#161916] shadow-[0_18px_40px_rgba(15,23,42,0.08)] backdrop-blur-sm transition hover:bg-white"
-        />
-      </div>
-
       <div className="flex min-h-screen">
       {/* Sidebar */}
       <aside className="w-64 bg-card border-r border-[#494949]/20 flex flex-col">
@@ -74,13 +68,27 @@ export function DashboardLayout() {
 
         <div className="p-4 border-t border-[#494949]/20">
           <p className="text-xs uppercase tracking-[0.18em] text-[#6D7069]">
-            Navigate menu is pinned top right
+            Navigate, notifications & account are in the top bar
           </p>
         </div>
       </aside>
 
       {/* Main Content */}
       <main className="flex-1 overflow-auto">
+        <header className="sticky top-0 z-50 flex items-center justify-end gap-3 border-b border-[#494949]/15 bg-background/85 px-8 py-3 backdrop-blur-sm">
+          <NavigationDropdown
+            label="Navigate"
+            align="end"
+            triggerClassName="rounded-xl border border-[#494949]/15 bg-white/88 px-4 py-2.5 text-sm text-[#161916] shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition hover:bg-white"
+          />
+          <NotificationBell
+            triggerClassName="size-[42px] rounded-xl border border-[#494949]/15 bg-white/88 shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition hover:bg-white"
+          />
+          <UserProfileDropdown
+            align="end"
+            triggerClassName="rounded-xl border border-[#494949]/15 bg-white/88 px-3 py-2 shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition hover:bg-white"
+          />
+        </header>
         <Outlet />
       </main>
       </div>
